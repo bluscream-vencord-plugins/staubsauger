@@ -23,7 +23,7 @@ const FLUSH_AT = 500;
 const MAX_BATCH = 1000;
 const MIN_BATCH = 50;
 const BASE_BACKOFF = 5000;
-const MAX_BACKOFF = 300_000;
+const MAX_BACKOFF = 2 ** 31 - 1;
 const PERSIST_INTERVAL = 30_000;
 
 export interface Config {
