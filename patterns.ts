@@ -15,6 +15,10 @@ export const PATTERNS = {
     errorCode: /^[A-Z][A-Z0-9_]{1,40}$/,
     /** seenbook's ingest endpoint, relative to the server address. */
     eventsPath: "/api/v1/events",
+    /** seenbook's command stream, relative to the server address. */
+    commandsPath: "/api/v1/commands/stream",
+    /** A Discord user id. */
+    userId: /^\d{15,21}$/,
     /** Member list operations that carry members. */
     listOps: { sync: "SYNC", insert: "INSERT", update: "UPDATE" },
     /** Presence status of someone who went offline. */

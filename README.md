@@ -2,7 +2,7 @@
 
 Equicord user plugin: a passive collector that sends the people Discord shows you to your own seenbook server, with their names, avatars, servers and where you saw them.
 
-It never requests anything extra from Discord. It only records what Discord already sends to your client, queues it, and uploads it in batches to the server you configure.
+It records what Discord already sends to your client, queues it, and uploads it in batches to the server you configure. The one exception is a lookup the server asks for, described below.
 
 ## Setup
 
@@ -21,6 +21,10 @@ Each category can be turned off in the settings:
 - **Profiles**: bio, pronouns, linked accounts and badges of profiles you open.
 - **Avatars**: the server downloads and keeps avatars.
 - **Relationships**: whether someone is a friend, blocked or has a pending request.
+
+## Lookups from the server
+
+When you open someone's page in seenbook, the server can ask connected clients to look that account up again. Staubsauger keeps a stream to `/api/v1/commands/stream` open for this, fetches the person's current Discord profile and sends it like any profile you open yourself. Each person is fetched at most once every 10 minutes, a few seconds apart. Turn **Commands** off in the settings to stop this.
 
 ## Queue and retries
 

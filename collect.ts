@@ -6,8 +6,9 @@
 
 import { Channel } from "@vencord/discord-types";
 import { ChannelType } from "@vencord/discord-types/enums";
-import { ChannelStore, GuildMemberCountStore, GuildRoleStore, GuildStore, IconUtils, MessageRequestStore, RelationshipStore, UserStore } from "@webpack/common";
+import { ChannelStore, GuildMemberCountStore, GuildRoleStore, GuildStore, IconUtils, MessageRequestStore, PresenceStore, RelationshipStore, UserStore } from "@webpack/common";
 
+import { isRequested } from "./commands";
 import { guildSeen, leftEvent, memberEvent, messageSeen, presenceSeen, profileEvents, relationshipEvent, typingSeen, userSeen, voiceEvents, voiceSeen } from "./map";
 import { PATTERNS } from "./patterns";
 import { enqueue, selfId, setObserver } from "./queue";
@@ -228,8 +229,14 @@ export const handlers = {
         if (due(`${user.id}#`, now)) enqueue(userSeen(user, now, currentLookup()));
     },
     USER_PROFILE_FETCH_SUCCESS({ userProfile }: { userProfile: RawProfile; }) {
-        if (userProfile.user.id === selfId() || !on("profiles")) return;
-        for (const event of profileEvents(userProfile, Date.now(), currentLookup(), listedFilter())) enqueue(event);
+        const { id } = userProfile.user;
+        const asked = isRequested(id);
+        if (id === selfId() || !(asked || on("profiles"))) return;
+        const now = Date.now();
+        const lookup = currentLookup();
+        for (const event of profileEvents(userProfile, now, lookup, listedFilter())) enqueue(event);
+        const status = asked && PresenceStore.getState().statuses[id];
+        if (status) enqueue({ ...presenceSeen({ user: userProfile.user, status, activities: PresenceStore.getActivities(id) }, userProfile.user, now, lookup), sighting: false });
     },
     RELATIONSHIP_ADD: relationshipChanged,
     RELATIONSHIP_UPDATE: relationshipChanged,

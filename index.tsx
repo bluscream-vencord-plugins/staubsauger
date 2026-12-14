@@ -7,6 +7,7 @@
 import definePlugin from "@utils/types";
 
 import { connect, handlers } from "./collect";
+import { stopCommands, syncCommands } from "./commands";
 import { cancelImport } from "./importCache";
 import { logger, persistSoon, startQueue, stopQueue } from "./queue";
 import { currentConfig, settings } from "./settings";
@@ -28,7 +29,9 @@ export default definePlugin({
             .catch(e => logger.error("Failed to load the token.", e))
             .finally(() => {
                 if (!started) return;
-                startQueue(currentConfig());
+                const config = currentConfig();
+                startQueue(config);
+                syncCommands(config);
                 connect();
             });
     },
@@ -37,6 +40,7 @@ export default definePlugin({
         started = false;
         window.removeEventListener("beforeunload", persistSoon);
         cancelImport();
+        stopCommands();
         stopQueue();
     },
 });

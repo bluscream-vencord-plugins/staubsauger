@@ -123,6 +123,21 @@ export interface PostFailure {
 
 export type PostResult = PostSuccess | PostFailure;
 
+export type OpenResult = { ok: true; } | PostFailure;
+
+export interface CommandBatch {
+    commands: string[];
+    open: boolean;
+    error: string;
+}
+
+export interface ClientCommand {
+    id: string;
+    type: string;
+    at: number;
+    account: { platform: string; id: string; username: string | null; };
+}
+
 export interface RawUser {
     id: string;
     username?: string;

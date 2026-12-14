@@ -15,7 +15,7 @@ import type { Observer, PostResult, SeenbookEvent } from "./types";
 
 export const logger = new Logger("Staubsauger");
 
-const Native = VencordNative.pluginHelpers.Staubsauger as PluginNative<typeof import("./native")>;
+export const Native = VencordNative.pluginHelpers.Staubsauger as PluginNative<typeof import("./native")>;
 
 const MAX_QUEUE = 20_000;
 const EVICT_CHUNK = 2000;
@@ -30,6 +30,7 @@ export interface Config {
     serverUrl: string;
     token: string;
     collect: boolean;
+    commands: boolean;
     flushSeconds: number;
 }
 
@@ -58,7 +59,7 @@ export const useStats: StatsStore = proxyLazy(() => zustandCreate(() => ({ ...st
 const publish = proxyLazy(() => lodash.throttle(() => useStats.setState({ ...stats }), 500));
 
 const segments: Segment[] = [];
-let config: Config = { serverUrl: "", token: "", collect: false, flushSeconds: 10 };
+let config: Config = { serverUrl: "", token: "", collect: false, commands: false, flushSeconds: 10 };
 let observer: Observer | undefined;
 let inFlight: Segment | undefined;
 let batchSize = MAX_BATCH;
@@ -178,7 +179,7 @@ export async function flush(manual = false) {
     }
 }
 
-const flushSoon = () => void flush().catch(e => logger.error("Sending the queue failed.", e));
+export const flushSoon = () => void flush().catch(e => logger.error("Sending the queue failed.", e));
 
 export function enqueue(event: SeenbookEvent) {
     if (!observer) return;

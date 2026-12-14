@@ -11,6 +11,7 @@ import { Paragraph } from "@components/Paragraph";
 import { OptionType } from "@utils/types";
 import { lodash, TextInput, useMemo, useState } from "@webpack/common";
 
+import { syncCommands } from "./commands";
 import { stopUpload, uploadPeopleSearchCache } from "./importCache";
 import { Config, configure, describe, flush, getObserver, logger, send, setNote, useStats } from "./queue";
 import { getToken, saveToken } from "./token";
@@ -55,7 +56,11 @@ function Panel() {
     );
 }
 
-const reconfigure = () => configure(currentConfig());
+function reconfigure() {
+    const next = currentConfig();
+    configure(next);
+    syncCommands(next);
+}
 
 const TOKEN_SAVE_DELAY = 800;
 
@@ -113,6 +118,12 @@ export const settings = definePluginSettings({
         stickToMarkers: true,
         onChange: reconfigure,
     },
+    commands: {
+        type: OptionType.BOOLEAN,
+        description: "Look people up again when you open their page in seenbook, so the page shows their current bio, status, activity, avatar and connections.",
+        default: true,
+        onChange: reconfigure,
+    },
     messages: category("People who write or type in a channel you can see."),
     memberLists: category("Server members with their nickname, roles and join date, from member lists and member updates."),
     voice: category("People joining and leaving voice channels and calls."),
@@ -140,6 +151,6 @@ export const settings = definePluginSettings({
 });
 
 export function currentConfig(): Config {
-    const { collect, serverUrl, flushSeconds } = settings.store;
-    return { collect, serverUrl, token: getToken(), flushSeconds };
+    const { collect, commands, serverUrl, flushSeconds } = settings.store;
+    return { collect, commands, serverUrl, token: getToken(), flushSeconds };
 }
