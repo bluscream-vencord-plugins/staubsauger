@@ -24,6 +24,8 @@ export interface BadgeInput {
     id?: string;
     label: string;
     detail?: string;
+    /** Discord badge icon hash; the image is https://cdn.discordapp.com/badge-icons/<hash>.png. Tiered badges (account age, game time, …) differ per user only here. */
+    icon?: string;
 }
 
 export interface ContextParent {
@@ -199,6 +201,7 @@ export interface RawPresence {
 export interface RawBadge {
     id: string;
     description: string;
+    icon?: string;
 }
 
 export interface RawProfile {

@@ -11,13 +11,19 @@ const SHORT = 300;
 
 const clip = (text: string) => text.length > SHORT ? text.slice(0, SHORT) : text;
 
-export function toBadges(pairs: [id: string | undefined, label: string | undefined][]): BadgeInput[] {
+// A Discord badge icon hash: the server builds https://cdn.discordapp.com/badge-icons/<hash>.png from it,
+// so only the hash travels and nothing else can end up as an image URL.
+const ICON_HASH = /^(?:a_)?[0-9a-f]{32}$/;
+
+export function toBadges(pairs: [id: string | undefined, label: string | undefined, icon?: string | undefined][]): BadgeInput[] {
     const result: BadgeInput[] = [];
-    for (const [rawId, rawLabel] of pairs) {
+    for (const [rawId, rawLabel, rawIcon] of pairs) {
         const label = rawLabel?.trim();
         if (!label) continue;
         const id = rawId?.trim();
-        result.push(id ? { id: clip(id), label: clip(label) } : { label: clip(label) });
+        const badge: BadgeInput = id ? { id: clip(id), label: clip(label) } : { label: clip(label) };
+        if (rawIcon !== undefined && ICON_HASH.test(rawIcon)) badge.icon = rawIcon;
+        result.push(badge);
         if (result.length === 100) break;
     }
     return result;
@@ -181,7 +187,7 @@ export function profileEvents(payload: RawProfile, at: number, lookup: Lookup, w
             ...id !== undefined && { id: clip(id) },
             ...verified !== undefined && { verified },
         })),
-        badges: toBadges([...badges ?? [], ...guild_badges ?? []].map(b => [b.id, b.description])),
+        badges: toBadges([...badges ?? [], ...guild_badges ?? []].map(b => [b.id, b.description, b.icon])),
     };
     if (user_profile) {
         profile.bio = user_profile.bio || null;
