@@ -5,11 +5,23 @@
  */
 
 import { PATTERNS } from "./patterns";
-import type { AccountInput, AccountSeenEvent, AvatarInput, ContextInput, ContextParent, ContextType, Lookup, MembershipEvent, PresenceEvent, ProfileEvent, RawActivity, RawMember, RawMessage, RawPresence, RawProfile, RawUser, RawVoiceState, Relationship, SeenbookEvent } from "./types";
+import type { AccountInput, AccountSeenEvent, AvatarInput, BadgeInput, ContextInput, ContextParent, ContextType, Lookup, MembershipEvent, PresenceEvent, ProfileEvent, RawActivity, RawMember, RawMessage, RawPresence, RawProfile, RawUser, RawVoiceState, Relationship, SeenbookEvent } from "./types";
 
 const SHORT = 300;
 
 const clip = (text: string) => text.length > SHORT ? text.slice(0, SHORT) : text;
+
+export function toBadges(pairs: [id: string | undefined, label: string | undefined][]): BadgeInput[] {
+    const result: BadgeInput[] = [];
+    for (const [rawId, rawLabel] of pairs) {
+        const label = rawLabel?.trim();
+        if (!label) continue;
+        const id = rawId?.trim();
+        result.push(id ? { id: clip(id), label: clip(label) } : { label: clip(label) });
+        if (result.length === 100) break;
+    }
+    return result;
+}
 
 export const toAvatar = (userId: string, avatar: string, lookup: Lookup): AvatarInput => ({ key: avatar, url: lookup.avatarUrl(userId, avatar) });
 
@@ -169,7 +181,7 @@ export function profileEvents(payload: RawProfile, at: number, lookup: Lookup, w
             ...id !== undefined && { id: clip(id) },
             ...verified !== undefined && { verified },
         })),
-        badges: [...badges ?? [], ...guild_badges ?? []].slice(0, 100).map(b => clip(`${b.id} ${b.description}`)),
+        badges: toBadges([...badges ?? [], ...guild_badges ?? []].map(b => [b.id, b.description])),
     };
     if (user_profile) {
         profile.bio = user_profile.bio || null;

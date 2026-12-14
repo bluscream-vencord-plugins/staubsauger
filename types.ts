@@ -20,6 +20,12 @@ export interface Connection {
     verified?: boolean;
 }
 
+export interface BadgeInput {
+    id?: string;
+    label: string;
+    detail?: string;
+}
+
 export interface ContextParent {
     type: ContextType;
     id: string;
@@ -82,7 +88,7 @@ export interface ProfileEvent extends EventBase {
         bio?: string | null;
         pronouns?: string | null;
         connections?: Connection[];
-        badges?: string[];
+        badges?: BadgeInput[];
     };
 }
 

@@ -18,7 +18,7 @@ Each category can be turned off in the settings:
 - **Member lists**: server members with nickname, roles and join date, from member lists and member updates. Limited to servers up to a member count you choose, plus servers you list explicitly.
 - **Voice**: people joining and leaving voice channels and calls.
 - **Presence**: online status and activity changes.
-- **Profiles**: bio, pronouns, linked accounts and badges of profiles you open.
+- **Profiles**: bio, pronouns, linked accounts and badges of profiles you open. Each badge is sent as its Discord id with its description as the label.
 - **Avatars**: the server downloads and keeps avatars.
 - **Relationships**: whether someone is a friend, blocked or has a pending request.
 

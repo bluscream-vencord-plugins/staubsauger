@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { channelContext, guildContext, toAvatar } from "./map";
+import { channelContext, guildContext, toAvatar, toBadges } from "./map";
 import type { AccountInput, AvatarInput, Lookup, SeenbookEvent } from "./types";
 
 type Stamped = [id: string, time: number];
@@ -119,7 +119,10 @@ export function personEvents(rec: LegacyPerson, hashes: Map<string, LegacyHash>,
         type: "profile",
         at,
         account,
-        profile: { bio: profile.bio || null, pronouns: profile.pronouns || null, connections: profile.connections.slice(0, 100), badges: profile.badges.slice(0, 100) },
+        profile: { bio: profile.bio || null, pronouns: profile.pronouns || null, connections: profile.connections.slice(0, 100), badges: toBadges(profile.badges.map(badge => {
+            const space = badge.indexOf(" ");
+            return space < 0 ? [badge, undefined] : [badge.slice(0, space), badge.slice(space + 1)];
+        })) },
     });
     for (const guildId in profile.guildBios) {
         if (!profile.guildBios[guildId] && !profile.guildPronouns[guildId] && !(guildId in rec.guilds)) continue;
