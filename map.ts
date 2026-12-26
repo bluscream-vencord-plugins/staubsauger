@@ -83,7 +83,7 @@ export function memberEvent(guildId: string, user: RawUser, member: RawMember, a
         group: guildContext(guildId, lookup),
         nick: member.nick ?? null,
     };
-    if (member.roles) event.roles = member.roles.map(id => ({ id, name: clip(lookup.roleName(guildId, id) ?? id) }));
+    if (member.roles) event.roles = member.roles.map(id => ({ id, name: clip(lookup.roleName(guildId, id) || id) }));
     const joinedAt = toMillis(member.joined_at !== undefined ? member.joined_at : member.joinedAt);
     if (joinedAt !== undefined) event.joinedAt = joinedAt;
     const premiumSince = toMillis(member.premium_since !== undefined ? member.premium_since : member.premiumSince);

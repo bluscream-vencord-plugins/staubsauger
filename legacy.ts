@@ -94,7 +94,7 @@ export function personEvents(rec: LegacyPerson, hashes: Map<string, LegacyHash>,
             account,
             group: guildContext(guildId, lookup),
             nick: guild.nick || null,
-            roles: guild.roles.map(role => ({ id: role, name: lookup.roleName(guildId, role) ?? role })),
+            roles: guild.roles.map(role => ({ id: role, name: lookup.roleName(guildId, role) || role })),
             joinedAt: toMillis(guild.joinedAt),
             premiumSince: toMillis(guild.premiumSince),
         });
