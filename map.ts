@@ -11,10 +11,6 @@ const SHORT = 300;
 
 const clip = (text: string) => text.length > SHORT ? text.slice(0, SHORT) : text;
 
-// A Discord badge icon hash: the server builds https://cdn.discordapp.com/badge-icons/<hash>.png from it,
-// so only the hash travels and nothing else can end up as an image URL.
-const ICON_HASH = /^(?:a_)?[0-9a-f]{32}$/;
-
 export function toBadges(pairs: [id: string | undefined, label: string | undefined, icon?: string | undefined][]): BadgeInput[] {
     const result: BadgeInput[] = [];
     for (const [rawId, rawLabel, rawIcon] of pairs) {
@@ -22,7 +18,7 @@ export function toBadges(pairs: [id: string | undefined, label: string | undefin
         if (!label) continue;
         const id = rawId?.trim();
         const badge: BadgeInput = id ? { id: clip(id), label: clip(label) } : { label: clip(label) };
-        if (rawIcon !== undefined && ICON_HASH.test(rawIcon)) badge.icon = rawIcon;
+        if (rawIcon !== undefined && PATTERNS.badgeIconHash.test(rawIcon)) badge.icon = rawIcon;
         result.push(badge);
         if (result.length === 100) break;
     }

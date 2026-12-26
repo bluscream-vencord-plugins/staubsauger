@@ -161,7 +161,7 @@ function readFrame(current: CommandStream, frame: string) {
     for (const line of frame.split("\n")) {
         const colon = line.indexOf(":");
         const field = colon === -1 ? line : line.slice(0, colon);
-        const value = colon === -1 ? "" : line.slice(colon + 1).replace(/^ /, "");
+        const value = colon === -1 ? "" : line.slice(colon + 1).replace(PATTERNS.sseFieldSpace, "");
         if (field === "event") event = value;
         else if (field === "data") data.push(value);
     }

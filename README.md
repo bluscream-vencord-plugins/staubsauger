@@ -24,7 +24,7 @@ Each category can be turned off in the settings:
 
 ## Lookups from the server
 
-When you open someone's page in seenbook, the server can ask connected clients to look that account up again. Staubsauger keeps a stream to `/api/v1/commands/stream` open for this, fetches the person's current Discord profile and sends it like any profile you open yourself. Each person is fetched at most once every 10 minutes, a few seconds apart. Turn **Commands** off in the settings to stop this.
+When you open someone's page in seenbook, the server can ask connected clients to look that account up again. Staubsauger keeps a stream to `/api/v1/commands/stream` open for this, fetches the person's current Discord profile and sends it like any profile you open yourself. Each person is fetched at most once every 10 minutes, a few seconds apart, and at most 120 people an hour however many the server asks for. If Discord rate limits a lookup, the next one waits as long as Discord asked. Turn **Commands** off in the settings to stop this.
 
 ## Queue and retries
 

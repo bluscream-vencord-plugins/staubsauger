@@ -19,6 +19,12 @@ export const PATTERNS = {
     commandsPath: "/api/v1/commands/stream",
     /** A Discord user id. */
     userId: /^\d{15,21}$/,
+    /** HTTP status of a rate limited request. */
+    rateLimited: 429,
+    /** A Discord badge icon hash. The server builds the image address from it, so nothing but a hash may travel as one. */
+    badgeIconHash: /^(?:a_)?[0-9a-f]{32}$/,
+    /** The one optional space after the colon of a server-sent event field. */
+    sseFieldSpace: /^ /,
     /** Member list operations that carry members. */
     listOps: { sync: "SYNC", insert: "INSERT", update: "UPDATE" },
     /** Presence status of someone who went offline. */
